@@ -31,6 +31,14 @@
 /* small frames (avatars) only drift — no overlay */
 .vx-frame.vx-tiny::before { display: none; }
 
+/* Keep portfolio & project cover screenshots completely steady, crisp, and uncropped */
+.pf-card .wm-wrap::before, .project-card .wm-wrap::before, .detail-cover .wm-wrap::before, .g-item .wm-wrap::before { display: none !important; }
+.pf-card img:not(.wm), .project-card img:not(.wm), .detail-cover img:not(.wm), .g-item img:not(.wm) {
+  animation: none !important;
+  scale: 1 !important;
+  translate: none !important;
+}
+
 /* ---------- 2 + 3. settle into focus, then drift forever ---------- */
 .vx-motion .vx-frame.vx-in img:not(.wm) {
   transform-origin: 50% 50%;

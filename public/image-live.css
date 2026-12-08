@@ -69,24 +69,8 @@
 .lv-ring i { position: absolute; left: 50%; top: -3px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px #55eeff; transform-origin: 3px calc(var(--r) + 3px); animation: lv-spin 6s linear infinite; }
 @keyframes lv-spin { to { transform: rotate(360deg); } }
 
-/* ======================= PROJECT SCREENSHOTS (unknown content) =======================
-   We can't know what is in a client's screenshot, so it gets "someone is using this page":
-   a mouse pointer that wanders and clicks (with a ripple), and tall full-page captures scroll. */
-.vx-frame.vx-browse::before { mix-blend-mode: normal; background: none; z-index: 3; width: 22px; height: 22px; inset: auto; margin: -11px 0 0 -11px; border-radius: 50%;
-  border: 2px solid rgba(255,205,0,.95); box-shadow: 0 0 10px rgba(255,205,0,.6); opacity: 0; animation: vx-ripple 13s linear var(--vx-sheen-delay, 0s) infinite; }
-.vx-frame.vx-browse::after { content: ""; position: absolute; z-index: 4; left: 80%; top: 80%; width: 20px; height: 26px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 24'%3E%3Cpath d='M2 1v18l5-4.4 3.4 7.6 3-1.4-3.3-7.5H17z' fill='%23fff' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); animation: vx-mouse 13s cubic-bezier(.45,0,.25,1) var(--vx-sheen-delay, 0s) infinite; }
-.pf-card .project-thumb.vx-frame::after { content: ""; }  /* (the gradient overlay lives on the thumb, not the screenshot frame) */
-@keyframes vx-mouse { 0% { left: 82%; top: 84%; } 14%, 22% { left: 30%; top: 42%; } 38%, 46% { left: 62%; top: 28%; } 62%, 70% { left: 48%; top: 72%; } 100% { left: 82%; top: 84%; } }
-@keyframes vx-ripple {
-  0%, 14% { left: 30%; top: 42%; opacity: 0; scale: 0; } 15% { left: 30%; top: 42%; opacity: .95; scale: .3; } 23% { left: 30%; top: 42%; opacity: 0; scale: 3; }
-  39% { left: 62%; top: 28%; opacity: 0; scale: 0; } 40% { left: 62%; top: 28%; opacity: .95; scale: .3; } 48% { left: 62%; top: 28%; opacity: 0; scale: 3; }
-  64% { left: 48%; top: 72%; opacity: 0; scale: 0; } 65% { left: 48%; top: 72%; opacity: .95; scale: .3; } 73%, 100% { left: 48%; top: 72%; opacity: 0; scale: 3; } }
-/* tall (full-page) screenshots scroll top → bottom → top like someone reading the page */
-.vx-motion .vx-frame.vx-scrolly.vx-in img:not(.wm) { animation: vx-scrollpage 22s ease-in-out infinite; scale: 1; translate: none; }
-@keyframes vx-scrollpage { 0%, 8% { object-position: 50% 0%; } 48%, 56% { object-position: 50% 100%; } 96%, 100% { object-position: 50% 0%; } }
-@media (prefers-reduced-motion: reduce) { .vx-frame.vx-browse::before, .vx-frame.vx-browse::after { display: none; } }
+/* ======================= PROJECT SCREENSHOTS =======================
+   Keep portfolio and project cover images steady, crisp, and top-aligned (no auto-scroll or drift). */
 
 /* reduced motion: keep the sharp screens, but freeze every animation */
 .lv-still .lv-wrap *, .lv-still .lv-wrap { animation: none !important; }

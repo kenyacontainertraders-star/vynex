@@ -9,7 +9,7 @@
 .devices svg { display: block; }
 .dev { position: absolute; }
 .devices .glass { position: absolute; inset: 0; pointer-events: none; z-index: 5;
-  background: linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.025) 26%, transparent 38%), linear-gradient(0deg, rgba(0,0,0,.16), transparent 22%); }
+  background: linear-gradient(122deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.015) 24%, transparent 36%); }
 
 /* ============ LAPTOP ============ */
 .laptop { left: 1.5cqw; top: 0; width: 77cqw; z-index: 1; filter: drop-shadow(0 2.4cqw 3cqw rgba(0,0,0,.55)); }
@@ -17,7 +17,7 @@
 .lp-bezel { position: relative; border-radius: 1.8cqw 1.8cqw .3cqw .3cqw; background: #02040a; padding: 2.5cqw 1.7cqw 1.6cqw; }
 .lp-cam { position: absolute; top: .95cqw; left: 50%; width: .6cqw; height: .6cqw; margin-left: -.3cqw; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #34437a, #060912 70%); box-shadow: 0 0 0 .14cqw #0a0e1b; }
-.lp-screen { container-type: inline-size; position: relative; aspect-ratio: 16 / 10; border-radius: .45cqw; overflow: hidden; background: #0a0f1f; }
+.lp-screen { container-type: inline-size; position: relative; aspect-ratio: 16 / 10; border-radius: .45cqw; overflow: hidden; background: #0c1328; box-shadow: inset 0 0 0 .12cqw rgba(255,255,255,.08); }
 .lp-base { position: relative; height: 2.4cqw; margin: 0 -3.8cqw; border-radius: 0 0 3.4cqw 3.4cqw / 0 0 1.6cqw 1.6cqw;
   background: linear-gradient(180deg, #e3e6ee 0%, #b9bfcd 38%, #8b91a2 100%);
   box-shadow: inset 0 .16cqw 0 rgba(255,255,255,.8), inset 0 -.22cqw .35cqw rgba(0,0,0,.28); }
@@ -83,7 +83,7 @@
   animation: dv-float 9s ease-in-out infinite; }
 .tb-bezel { position: relative; height: 100%; border-radius: 2.9cqw; background: #02040a; padding: 2cqw; }
 .tb-cam { position: absolute; top: .8cqw; left: 50%; width: .55cqw; height: .55cqw; margin-left: -.28cqw; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #34437a, #060912 70%); }
-.tb-screen { container-type: inline-size; position: relative; height: 100%; border-radius: 1.1cqw; overflow: hidden; background: #0a0f1f; }
+.tb-screen { container-type: inline-size; position: relative; height: 100%; border-radius: 1.1cqw; overflow: hidden; background: #0c1328; box-shadow: inset 0 0 0 .12cqw rgba(255,255,255,.08); }
 .ad { position: absolute; inset: 0; padding: 4.6cqw 5cqw 7.8cqw 5.5cqw; display: grid; grid-template-columns: 1.55fr 1fr; gap: 2cqw; align-items: center;
   background: radial-gradient(70% 90% at 88% 35%, color-mix(in srgb, var(--ac) 30%, transparent), transparent 70%), linear-gradient(160deg, #0d1330, #080c1c);
   opacity: 0; transform: translateX(5cqw); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
@@ -185,7 +185,7 @@
   .launch { font-size: 1.8cqw; }
   .tip { font-size: 1.9cqw; }
 }
-@media (min-width: 1025px) { .hero-inner { grid-template-columns: 1fr 1.1fr; gap: 40px; } }
+@media (min-width: 1025px) { .hero-inner { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 44px; } }
 @media (max-width: 1024px) { .devices { max-width: 600px; margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .tablet, .phone, .ad.on .ad-art svg, .ph-bars i, .ph-label b i { animation: none; }

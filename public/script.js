@@ -72,16 +72,49 @@
     const grid = document.getElementById("featuredGrid");
     if (!db || !grid) return;
     const [{ data, error }] = await Promise.all([
-      db.from("projects").select("id,title,category,short_description,cover_image_url,show_watermark").eq("is_published", true).order("is_featured", { ascending: false }).order("created_at", { ascending: false }).limit(6),
+      db.from("projects").select("id,title,category,short_description,cover_image_url,show_watermark,technologies,live_url,completion_info").eq("is_published", true).order("is_featured", { ascending: false }).order("created_at", { ascending: false }).limit(6),
       window.VX_WM.load(db)
     ]);
     if (error || !data || !data.length) return;
-    grid.innerHTML = data.map((p) => `
-      <a class="card project-card" href="project-details.html?id=${encodeURIComponent(p.id)}">
-        <div class="project-thumb">${p.cover_image_url ? window.VX_WM.wrap(`<img src="${esc(p.cover_image_url)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">`, p.show_watermark) : ""}</div>
-        <div class="project-body"><span class="tag">${esc(p.category || "Project")}</span>
-        <h3>${esc(p.title)}</h3><p>${esc(p.short_description || "")}</p></div>
-      </a>`).join("");
+    grid.classList.add("featured-grid");
+    grid.classList.toggle("is-single", data.length === 1);
+    grid.classList.toggle("is-pair", data.length === 2);
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    grid.innerHTML = data.map((p, idx) => {
+      let host = "";
+      try { if (p.live_url) host = new URL(p.live_url).host.replace(/^www\./, ""); } catch (_) {}
+      const techs = (p.technologies || []).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
+      const spot = data.length >= 4 && data.length % 3 === 1 && idx === 0 ? " is-spotlight" : "";
+      const thumb = p.cover_image_url
+        ? window.VX_WM.wrap(`<img src="${esc(p.cover_image_url)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">`, p.show_watermark)
+        : `<div class="pf-noimg">${arrow}</div>`;
+      const num = String(idx + 1).padStart(2, "0");
+      return `
+        <a class="card project-card pf-card${spot}" href="project-details.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.title)} — view case study">
+          <div class="pf-stage">
+            <div class="pf-window">
+              <div class="pf-chrome" aria-hidden="true">
+                <span class="pf-dots"><i></i><i></i><i></i></span>
+                <span class="pf-url">${esc(host || p.title)}</span>
+                ${p.live_url ? `<span class="pf-live"><i></i>Live</span>` : ""}
+              </div>
+              <div class="project-thumb">${thumb}</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="pf-meta-row">
+              <span class="pf-meta-left"><span class="pf-num">${num}</span><span class="tag">${esc(p.category || "Project")}</span></span>
+              ${p.completion_info ? `<span class="pf-year">${esc(p.completion_info)}</span>` : ""}
+            </div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.short_description || "")}</p>
+            <div class="pf-foot">
+              ${techs ? `<div class="pf-techs">${techs}</div>` : ""}
+              <span class="pf-link">Case study →</span>
+            </div>
+          </div>
+        </a>`;
+    }).join("");
     if (window.vynexAnimate) window.vynexAnimate.refresh();
   }
 

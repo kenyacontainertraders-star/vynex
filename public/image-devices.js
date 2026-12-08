@@ -39,6 +39,8 @@
   function build(frame) {
     if (frame.dataset.lvDev) return; frame.dataset.lvDev = "1";
     frame.classList.add("vx-devscene");
+    var oldImg = frame.querySelector('img[data-image-slot="about"]'); if (oldImg) oldImg.remove();
+    var oldPh = frame.querySelector('.placeholder'); if (oldPh) oldPh.remove();
     var root = document.createElement("div"); root.className = "lvd lv-devices"; root.setAttribute("aria-hidden", "true");
     var glass = '<div class="glass"></div>';
     root.innerHTML =

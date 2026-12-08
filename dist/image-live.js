@@ -117,7 +117,7 @@
     img.dataset.lv = name;
     var old = frame.querySelector(".lv-wrap"); if (old) old.remove();
     frame.classList.add("vx-live");
-    var wrap = document.createElement("div"); wrap.className = "lv-wrap";
+    var wrap = document.createElement("div"); wrap.className = "lv-wrap"; wrap.setAttribute("aria-hidden", "true");
     var st = document.createElement("div"); st.className = "lv-stage"; st.w = scene.w; st.h = scene.h; st.style.width = scene.w + "px"; st.style.height = scene.h + "px";
     wrap.appendChild(st); frame.appendChild(wrap);
     scene.build(st);

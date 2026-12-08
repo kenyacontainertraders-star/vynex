@@ -12,7 +12,7 @@
 
   var FRAME = ".img-frame, .hero-art, .wm-wrap, .project-thumb, .avatar, .detail-cover, .lb-stage";
   var HOST = ".pf-card, .project-card, .g-item, .img-frame, .hero-art, .detail-cover, .lb-stage, .avatar";
-  var SKIP = ".wm, .brand-logo, .vxa-root, [class*='vxa-'], .site-header, .site-footer, .ad-brand, .side-brand";
+  var SKIP = ".wm, .brand-logo, .vxa-root, [class*='vxa-'], .site-header, .site-footer, .ad-brand, .side-brand, .project-thumb, .detail-cover, .g-item, .pf-card";
   var count = 0;
 
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
@@ -43,9 +43,7 @@
     if (n % 3 === 1) f.classList.add("vx-alt"); else if (n % 3 === 2) f.classList.add("vx-alt2");
     f.style.setProperty("--vx-sheen-delay", (1.5 + (n % 5) * 1.3).toFixed(1) + "s");
 
-    // client screenshots: act like someone is browsing the page (pointer + clicks; tall captures scroll)
-    if (f.matches(".wm-wrap, .project-thumb, .detail-cover") && !f.closest(".lightbox")) {
-      f.classList.add("vx-browse");
+    if (f.matches(".wm-wrap") && !f.closest(".lightbox") && !f.closest(".pf-card, .project-card, .detail-cover, .g-item")) {
       var tall = function () {
         if (!img.naturalWidth) return;
         var r = f.getBoundingClientRect();

@@ -34,7 +34,7 @@
     const filters = document.getElementById("portfolioFilters");
     if (!db) return showSetup(grid);
     await loadWm(db);
-    const { data, error } = await db.from("projects").select("id,title,category,short_description,cover_image_url,show_watermark,technologies").eq("is_published", true).order("created_at", { ascending: false });
+    const { data, error } = await db.from("projects").select("id,title,category,short_description,cover_image_url,show_watermark,technologies,live_url,completion_info").eq("is_published", true).order("created_at", { ascending: false });
     if (error) { grid.innerHTML = `<div class="empty-state"><strong>Couldn't load projects</strong>Please try again later.</div>`; return; }
     if (!data.length) { grid.innerHTML = `<div class="empty-state"><strong>New projects coming soon</strong>We are adding our latest work. Check back shortly.</div>`; return; }
 
@@ -43,29 +43,47 @@
     filters.innerHTML = ["All", ...cats].map((c, i) => `<button class="filter-btn ${i ? "" : "active"}" data-cat="${esc(c)}" aria-pressed="${i ? "false" : "true"}">${esc(c)}<span class="count">${countOf(c)}</span></button>`).join("");
     if (!cats.length) filters.style.display = "none";
 
-    const card = (p) => {
+    const card = (p, idx, total) => {
       const techs = (p.technologies || []).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("");
       const thumb = p.cover_image_url
         ? wm(`<img src="${esc(p.cover_image_url)}" alt="${esc(p.title)}" loading="lazy" width="640" height="400">`, p.show_watermark)
         : `<div class="pf-noimg">${IC.image}</div>`;
+      let host = "";
+      try { if (p.live_url) host = new URL(p.live_url).host.replace(/^www\./, ""); } catch (_) {}
+      const spot = total >= 4 && total % 3 === 1 && idx === 0 ? " is-spotlight" : "";
+      const num = String(idx + 1).padStart(2, "0");
       return `
-        <a class="card project-card pf-card" href="project-details.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.title)} — view project">
-          <div class="project-thumb">
-            ${thumb}
-            <span class="pf-cat">${esc(p.category || "Project")}</span>
-            <span class="pf-view">View project ${IC.arrow}</span>
+        <a class="card project-card pf-card${spot}" href="project-details.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.title)} — view case study">
+          <div class="pf-stage">
+            <div class="pf-window">
+              <div class="pf-chrome" aria-hidden="true">
+                <span class="pf-dots"><i></i><i></i><i></i></span>
+                <span class="pf-url">${esc(host || p.title)}</span>
+                ${p.live_url ? `<span class="pf-live"><i></i>Live</span>` : ""}
+              </div>
+              <div class="project-thumb">${thumb}</div>
+            </div>
           </div>
           <div class="project-body">
+            <div class="pf-meta-row">
+              <span class="pf-meta-left"><span class="pf-num">${num}</span><span class="tag">${esc(p.category || "Project")}</span></span>
+              ${p.completion_info ? `<span class="pf-year">${esc(p.completion_info)}</span>` : ""}
+            </div>
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.short_description || "")}</p>
-            ${techs ? `<div class="pf-techs">${techs}</div>` : ""}
+            <div class="pf-foot">
+              ${techs ? `<div class="pf-techs">${techs}</div>` : ""}
+              <span class="pf-link">Case study →</span>
+            </div>
           </div>
         </a>`;
     };
 
     const render = (cat) => {
       const items = cat === "All" ? data : data.filter((p) => p.category === cat);
-      grid.innerHTML = items.map(card).join("");
+      grid.classList.toggle("is-single", items.length === 1);
+      grid.classList.toggle("is-pair", items.length === 2);
+      grid.innerHTML = items.map((p, i) => card(p, i, items.length)).join("");
       if (window.vynexAnimate) window.vynexAnimate.refresh();
     };
     render("All");

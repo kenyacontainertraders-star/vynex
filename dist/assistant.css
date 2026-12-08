@@ -106,16 +106,14 @@
    a soft light sweep, and a dark shade so the messages stay easy to read. */
 .vxa-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; isolation: isolate;
   background: radial-gradient(120% 70% at 50% 100%, #0b1240 0%, #060a1c 60%, #04061a 100%); }
-.vxa-photo { position: absolute; left: 0; bottom: 0; height: 74%; aspect-ratio: 16 / 9; transform-origin: left bottom;
-  background: url("images/chat-network.jpg") center / cover no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%); mask-image: linear-gradient(180deg, transparent 0%, #000 40%);
-  will-change: transform, opacity; animation: vxa-pan 46s ease-in-out infinite alternate, vxa-breathe 7s ease-in-out infinite; }
-.vxa-photo.p2 { transform-origin: right bottom; mix-blend-mode: screen; opacity: .42;
-  animation: vxa-pan2 58s ease-in-out infinite alternate, vxa-breathe2 9s ease-in-out -3s infinite; }
-@keyframes vxa-pan  { from { transform: translate3d(0, 0, 0) scale(1.02); } to { transform: translate3d(-46%, -3%, 0) scale(1.16); } }
-@keyframes vxa-pan2 { from { transform: translate3d(-46%, 0, 0) scale(-1.1, 1.1); } to { transform: translate3d(-4%, -4%, 0) scale(-1.24, 1.24); } }
-@keyframes vxa-breathe  { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
-@keyframes vxa-breathe2 { 0%, 100% { opacity: .28; } 50% { opacity: .62; } }
+.vxa-photo { position: absolute; inset: -4%; background: url("images/chat-bg.jpg") center / cover no-repeat;
+  will-change: transform, opacity; animation: vxa-pan 32s ease-in-out infinite alternate, vxa-breathe 8s ease-in-out infinite; }
+.vxa-photo.p2 { mix-blend-mode: screen; opacity: .32; filter: hue-rotate(14deg);
+  animation: vxa-pan2 42s ease-in-out infinite alternate, vxa-breathe2 10s ease-in-out -3s infinite; }
+@keyframes vxa-pan  { from { transform: translate3d(0, 0, 0) scale(1.03); } to { transform: translate3d(-2%, -2%, 0) scale(1.09); } }
+@keyframes vxa-pan2 { from { transform: translate3d(2%, 0, 0) scale(-1.05, 1.05); } to { transform: translate3d(-1%, -2%, 0) scale(-1.1, 1.1); } }
+@keyframes vxa-breathe  { 0%, 100% { opacity: .88; } 50% { opacity: 1; } }
+@keyframes vxa-breathe2 { 0%, 100% { opacity: .22; } 50% { opacity: .45; } }
 .vxa-net { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
 .vxa-sweep { position: absolute; top: -20%; bottom: -20%; left: -60%; width: 55%; mix-blend-mode: screen; opacity: .55; will-change: transform;
   background: linear-gradient(100deg, transparent 0%, rgba(96,165,250,.0) 25%, rgba(139,150,255,.16) 50%, rgba(34,211,238,.0) 75%, transparent 100%);
@@ -179,11 +177,10 @@
 @keyframes vxa-dot { 0%,60%,100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-6px); opacity: 1; } }
 
 /* ---- suggestion chips ---- */
-.vxa-chips { display: flex; gap: 8px; padding: 6px 14px 10px; overflow-x: auto; scrollbar-width: none; flex: none; }
+.vxa-chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 6px 14px 10px; max-height: 84px; overflow-y: auto; scrollbar-width: none; flex: none; }
 .vxa-chips::-webkit-scrollbar { display: none; }
-.vxa-chips { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 .vxa-chips:empty { display: none; }
-.vxa-chip { flex: none; padding: 7px 13px; border-radius: 99px; border: 1px solid rgba(139,92,246,.55); background: rgba(139,92,246,.14); color: #dcd6ff; font: inherit; font-size: .8rem; cursor: pointer; white-space: nowrap;
+.vxa-chip { flex: none; padding: 6px 12px; border-radius: 99px; border: 1px solid rgba(139,92,246,.55); background: rgba(139,92,246,.14); color: #dcd6ff; font: inherit; font-size: .78rem; cursor: pointer; white-space: nowrap;
   transition: background .2s, transform .2s, border-color .2s; animation: vxa-chip .4s ease both; }
 .vxa-chip:nth-child(2) { animation-delay: .06s; } .vxa-chip:nth-child(3) { animation-delay: .12s; } .vxa-chip:nth-child(4) { animation-delay: .18s; } .vxa-chip:nth-child(5) { animation-delay: .24s; } .vxa-chip:nth-child(n+6) { animation-delay: .3s; }
 @keyframes vxa-chip { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

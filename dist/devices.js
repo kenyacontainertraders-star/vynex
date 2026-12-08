@@ -295,8 +295,12 @@
   function stop() {
     if (!started) return;
     started = false; db.running = ad.running = ph.running = false;
-    clearTimeout(ad.t); clearTimeout(ph.t); resetDash();
-    ad.segs.forEach(function (s) { s.classList.remove("now"); });
+    clearTimeout(ad.t); clearTimeout(ph.t);
+    db.raf.forEach(cancelAnimationFrame); db.raf = [];
+    db.anims.forEach(function (a) { a.cancel(); }); db.anims = [];
+    db.timers.forEach(clearTimeout); db.timers = [];
+    showDashFinal();
+    ad.segs.forEach(function (s, k) { s.classList.remove("now"); s.classList.toggle("done", k === ad.i); });
   }
   function sync() { if (visible && !document.hidden) start(); else stop(); }
 

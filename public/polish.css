@@ -30,9 +30,9 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255, 190, 40, .45) #070a14; 
 .btn-ghost:hover { background: rgba(255, 255, 255, .09); }
 
 /* hero */
-.hero { min-height: min(100vh, 900px); }
-.hero h1 { text-wrap: balance; font-size: clamp(2.05rem, 3.7vw, 3.2rem); line-height: 1.12; }
-@media (max-width: 600px) { .hero h1 { font-size: clamp(1.7rem, 7.2vw, 2.4rem); } }
+.hero { min-height: min(100vh, 840px); padding: 104px 0 60px; }
+.hero h1 { text-wrap: balance; font-size: clamp(2.1rem, 3.25vw, 3.1rem); line-height: 1.12; }
+@media (max-width: 600px) { .hero { padding: 98px 0 56px; min-height: auto; } .hero h1 { font-size: clamp(1.85rem, 7.6vw, 2.45rem); } }
 .chip-a { top: -44px; right: 24px; } .chip-b { bottom: -26px; }
 .hero-badges span { transition: transform .3s, border-color .3s; }
 .hero-badges span:hover { transform: translateY(-2px); border-color: rgba(255, 205, 0, .5); }
@@ -54,7 +54,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255, 190, 40, .45) #070a14; 
 .section-head:not(.center) h2::after { content: ""; display: block; width: 64px; height: 4px; border-radius: 4px; margin-top: 18px; background: var(--grad); }
 
 /* cards */
-.card, .cmd, .stat-big { box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 20px 40px -32px rgba(0, 0, 0, .9); }
+.card, .cmd, .stat-big { border-color: rgba(255, 255, 255, .10); box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 22px 44px -32px rgba(0, 0, 0, .92); }
 .grid > .card::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--c1, #3b82f6), var(--c2, #ff9f1a)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .grid > .card:hover::after { transform: scaleX(1); }
 .card.svc-link .more { transition: letter-spacing .3s, color .3s; } .card.svc-link:hover .more { letter-spacing: .06em; color: #fff; }
@@ -106,7 +106,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255, 190, 40, .45) #070a14; 
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { background: var(--grad-warm); color: #1a1200; }
 .to-top svg { width: 20px; height: 20px; }
-@media (max-width: 700px) { .to-top { bottom: 84px; right: 14px; width: 42px; height: 42px; } }
+@media (max-width: 700px) { .to-top { bottom: 82px; left: 14px; right: auto; width: 42px; height: 42px; } }
 /* the chat assistant button lives at the bottom-right too: keep them apart on desktop */
 @media (min-width: 701px) { .to-top { right: 114px; } }
 
@@ -114,7 +114,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255, 190, 40, .45) #070a14; 
 @media (max-width: 380px) { .container { width: min(var(--max), 100% - 28px); } .hero h1 { font-size: 1.95rem; } }
 
 /* Layout safety: grid columns may shrink below their content, so wide code lines can never push the page sideways on phones */
-.hero-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.hero-inner { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
 .split, .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 1024px) { .hero-inner, .split, .contact-grid { grid-template-columns: minmax(0, 1fr); } }
 .hero-inner > *, .split > *, .contact-grid > * { min-width: 0; }

@@ -62,8 +62,8 @@
   // yes: topic shown when the visitor just says "yes / ok / sure".
   var KB = [
     { id: "greet", label: "Hello", low: true, k: ["hi", "hello", "hey", "hallo", "hola", "jambo", "habari", "mambo", "niaje", "sasa", "good morning", "good afternoon", "good evening", "howdy", "greetings"],
-      a: function () { return P("Hello, and welcome to <strong>VYNEX Web Solutions</strong>. I can tell you about our services, how pricing works, how long projects take, and how to reach the team.") + P("What would you like to know?"); },
-      next: ["services", "price", "timeline", "quote", "plans"] },
+      a: function () { return P("Hello! Welcome to <strong>VYNEX Web Solutions</strong>. I can walk you through our 31+ services, M-Pesa STK Push integration, project timelines, flexible payment milestones, SEO, or connect you directly with a developer.") + P("What are you looking to build today?"); },
+      next: ["services", "mpesa", "plans", "timeline", "quote"] },
 
     { id: "thanks", label: "Thanks", low: true, k: ["thanks", "thank you", "thank", "asante", "asante sana", "appreciate", "cheers", "great", "awesome", "perfect", "nice"],
       a: function () { return P("You are welcome. If you would like a developer to look at your idea, a free quote is the best next step."); },
@@ -215,9 +215,9 @@
       next: ["quote", "whyphone", "price"], yes: "quote" },
 
     /* ---------- specific services first (so they win ties against the general ones) ---------- */
-    { id: "mpesa", label: "M-Pesa payments", k: ["mpesa", "m-pesa", "m pesa", "stk", "stk push", "daraja", "mobile money", "pay online", "payment", "payments", "pay with", "card payment", "paybill", "till", "lipa na mpesa"],
-      a: function () { return P("Yes, we integrate <strong>M-Pesa</strong> so customers can pay the way Kenyans actually pay.") + UL(["M-Pesa STK push, the pay prompt that appears on the customer's phone", "Card and bank payments as well", "Automatic payment confirmation, history and receipts", "Secure handling of every transaction"]) + P("It works in websites, online stores, mobile apps and POS systems.") + A("services.html#mpesa", "See details", "alt") + quoteLink("M-Pesa and Payment Integrations", "Quote for payments"); },
-      next: ["ecommerce", "pos", "price"], yes: "quote" },
+    { id: "mpesa", label: "M-Pesa & Daraja API", k: ["mpesa", "m-pesa", "m pesa", "stk", "stk push", "daraja", "mobile money", "pay online", "payment", "payments", "pay with", "card payment", "paybill", "till", "buy goods", "lipa na mpesa", "c2b", "b2c", "webhook"],
+      a: function () { return P("Yes — we are specialists in <strong>M-Pesa Daraja API &amp; payment integrations</strong> for websites, online stores, Android/iOS apps, and POS systems.") + UL(["<strong>M-Pesa STK Push</strong>: instant pay prompt straight on your customer's phone", "<strong>Paybill &amp; Buy Goods (Till)</strong>: real-time payment verification and automatic receipts", "<strong>Cards &amp; Bank</strong>: Visa/Mastercard and bank checkout options alongside M-Pesa", "<strong>Go-Live handling</strong>: from Safaricom sandbox testing through Daraja Go-Live certification"]) + A("services.html#mpesa", "See details", "alt") + quoteLink("M-Pesa and Payment Integrations", "Quote for M-Pesa"); },
+      next: ["ecommerce", "pos", "price", "timeline"], yes: "quote" },
 
     { id: "api", label: "API & tool integrations", k: ["api", "apis", "api integration", "api integrations", "integrate", "integration", "integrations", "third party", "third-party", "sync data", "sync", "sms", "sms integration", "bulk sms", "accounting software", "quickbooks", "google maps", "maps integration", "connect my system", "connect my tools", "connect my website"],
       s: "Yes — we connect your website or app to the tools you use (<strong>SMS, email, WhatsApp, maps, payments, accounting</strong>) so data flows automatically instead of being copied by hand.",
@@ -280,8 +280,18 @@
       a: function () { return P("Yes. We can add a <strong>smart assistant to your website or WhatsApp</strong> that answers common questions, captures orders and enquiries around the clock, and hands over to you for complex questions. You are talking to one right now.") + A("services.html#chatbots", "See details", "alt") + quoteLink("Chatbots & WhatsApp Business Integration", "Get one for my business"); },
       next: ["services", "price"], yes: "quote" },
 
+    { id: "industries_detail", label: "Industry solutions", k: ["clinic", "clinics", "hospital", "medical", "healthcare", "pharmacy", "pharmacies", "restaurant", "restaurants", "hotel", "hotels", "logistics", "delivery", "courier", "fleet", "sacco", "chama", "microfinance", "finance", "church", "salon", "gym", "tour", "tours", "travel", "hardware", "supermarket", "retail"],
+      s: "We build tailored software for <strong>clinics &amp; pharmacies, restaurants &amp; hotels, delivery/logistics, SACCOs, schools, real estate, and retail shops</strong> — with M-Pesa, stock, and bookings built in.",
+      a: function () { return P("We customize systems around how your exact industry operates:") + UL(["<strong>Retail, Supermarkets &amp; Pharmacies</strong>: fast barcode POS, stock alerts, multi-branch reports &amp; M-Pesa", "<strong>Hotels, Salons &amp; Clinics</strong>: 24/7 online appointment/room booking, SMS reminders &amp; deposits", "<strong>Delivery &amp; Logistics</strong>: Android customer &amp; rider apps with live tracking and M-Pesa checkout", "<strong>Schools, Real Estate &amp; SACCOs</strong>: fee/rent portals, automated statements, arrears alerts &amp; admin dashboards"]) + quoteLink("", "Discuss your industry"); },
+      next: ["systems", "pos", "booking", "mpesa"], svc: "", cat: "system", yes: "quote" },
+
+    { id: "speed", label: "Speed & performance", k: ["fast", "speed", "performance", "lightweight", "loading time", "load time", "page speed", "optimize", "optimise", "optimization", "cdn", "cache", "slow phone", "3g", "4g"],
+      s: "Every VYNEX site is coded from scratch with <strong>lightweight assets, zero bloated templates, and mobile-first optimization</strong> so pages load cleanly even on Kenyan mobile data.",
+      a: function () { return P("Slow sites lose customers before they even read your offer. We engineer for real-world mobile speeds:") + UL(["<strong>Clean custom code</strong>: no heavy WordPress/page-builder bloat slowing down phones", "<strong>Optimised images &amp; caching</strong> for instant loading on 3G/4G mobile data", "<strong>Core Web Vitals tuning</strong> that boosts both visitor conversions and Google rankings"]) + A("services.html#seo", "SEO &amp; Speed", "alt") + quoteLink("SEO & Performance Optimization", "Speed up my site"); },
+      next: ["seo", "website", "redesign"], svc: "SEO & Performance Optimization", cat: "care", yes: "quote" },
+
     { id: "cms", label: "Edit my site myself", k: ["admin panel", "cms", "edit myself", "update myself", "change content", "manage content", "content management", "edit text", "change images", "control my website", "update the website", "update my website", "without code"],
-      a: function () { return P("Yes. We can build your site with a simple, secure <strong>admin panel</strong> so you can change text, images, prices, services and contact details yourself, from any device, without touching code. Different user roles are available for staff.") + A("services.html#cms-dashboards", "See details", "alt") + quoteLink("CMS & Admin Dashboards", "Get a quote"); },
+      a: function () { return P("Yes. We build your website or system with a private, secure <strong>Admin Dashboard</strong> so you can update projects, services, testimonials, images, prices, and company contact details in seconds — from your phone or laptop, with zero coding.") + A("services.html#cms-dashboards", "See details", "alt") + quoteLink("CMS & Admin Dashboards", "Get a quote"); },
       next: ["care", "price"], yes: "quote" },
 
     { id: "redesign", label: "Redesign my site", k: ["redesign", "re-design", "revamp", "old website", "outdated", "refresh", "rebuild", "improve my website", "my current website", "existing website", "modernise", "modernize"],
@@ -367,7 +377,7 @@
 
   var BYID = {};
   KB.forEach(function (e) { BYID[e.id] = e; });
-  var STARTERS = ["services", "price", "timeline", "quote", "plans", "contact"];
+  var STARTERS = ["services", "mpesa", "plans", "timeline", "portfolio", "quote", "contact"];
 
   /* ------------------------------------------------------------------ SHORT ANSWERS
      Every topic has a short answer (s). The assistant replies short first, with a "More details" chip that shows the full answer (a).
@@ -734,7 +744,7 @@
     // animated network (nodes + travelling data pulses) drawn over the photo
     net = makeNet(root.querySelector(".vxa-net"));
     // fetch the background photo quietly so the first open is instant
-    setTimeout(function () { new Image().src = "images/chat-network.jpg"; }, 2500);
+    setTimeout(function () { new Image().src = "images/chat-bg.jpg"; }, 2500);
 
     fab.addEventListener("click", function () { state.open ? close() : open(); });
     root.querySelector(".vxa-min").addEventListener("click", close);

@@ -34,7 +34,7 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a class="brand" href="index.html">${mark}<span data-company="name">VYNEX</span></a>
-            <p data-company="description">VYNEX Web Solutions builds modern, professional and reliable websites for businesses in Kenya and worldwide.</p>
+            <p data-company="description">VYNEX Web Solutions crafts fast, modern, conversion-focused websites, mobile apps, and business software for brands in Kenya and worldwide.</p>
             <p class="tagline"><span>Your Vision</span><i></i><span>Our Code</span><i></i><span>Your Success</span></p>
           </div>
           <div>

@@ -16,7 +16,7 @@
   <meta property="og:image" content="images/hero-code.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact-icons.css">
   <link rel="stylesheet" href="animations.css">
@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="image-devices.css">
   <link rel="stylesheet" href="responsive.css">
   <link rel="stylesheet" href="pro.css">
+  <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="devices.css">
   <link rel="stylesheet" href="assistant.css">
   <script src="bg-scene.js" data-scene="glass" defer></script>
@@ -39,44 +41,89 @@
       <div class="container hero-inner">
         <div>
           <div class="rank-badge" id="rankBadge" hidden></div>
-          <span class="eyebrow">web &amp; mobile app developers · kenya</span>
+          <div class="hero-status" aria-hidden="true"><i></i>Now booking web, app &amp; M-Pesa projects</div>
+          <span class="eyebrow">digital product studio · nairobi &amp; worldwide</span>
           <h1 id="heroTitle">
-            <span class="line"><span>Websites &amp; mobile apps</span></span>
-            <span class="line"><span class="gradient-text">built by real developers</span></span>
-            <span class="line"><span>that win you customers.</span></span>
+            <span class="line"><span>Websites &amp; apps</span></span>
+            <span class="line"><span class="gradient-text">built to turn clicks</span></span>
+            <span class="line"><span>into paying clients.</span></span>
           </h1>
-          <p class="hero-lead">VYNEX Web Solutions designs and codes fast, secure websites, Android and iOS apps and business systems for Kenyan businesses. No cheap templates, no jargon — just clean work, honest timelines and support after launch.</p>
-          <div class="hero-badges"><span><b>Web</b> + <b>Android</b> + <b>iOS</b></span><span><b>M-Pesa</b> ready</span><span>Free quote</span></div>
+          <p class="hero-lead">Your brand deserves more than a generic template. VYNEX Web Solutions crafts high-speed websites, Android &amp; iOS mobile apps, and M-Pesa-powered business software engineered from scratch to win customers in Kenya and beyond.</p>
+          <div class="hero-badges"><span><b>Web</b> + <b>Android</b> + <b>iOS</b></span><span><b>M-Pesa</b> STK Push</span><span>Free consultation</span></div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="get-quote.html">Get a free quote →</a>
-            <a class="btn btn-ghost" href="portfolio.html">View our work</a>
+            <a class="btn btn-primary" href="get-quote.html">Launch your project →</a>
+            <a class="btn btn-ghost" href="portfolio.html">See live work</a>
           </div>
           <div class="m-gfx" data-gfx="web,android,ios,systems" aria-hidden="true"></div>
           <div class="hero-meta">
-            <span><i></i>Modern design</span>
-            <span><i></i>Clean, secure code</span>
-            <span><i></i>Affordable pricing</span>
-            <span><i></i>Support after launch</span>
+            <span><i></i>Custom UI/UX</span>
+            <span><i></i>Bank-grade security</span>
+            <span><i></i>Transparent pricing</span>
+            <span><i></i>Ongoing care</span>
           </div>
         </div>
         <div class="hero-visual">
+          <div class="hero-float hf-1" aria-hidden="true">
+            <span class="hf-ico" data-vx-icon="zap"></span>
+            <div><strong>Sub-Second Speed</strong><small>Mobile-first core</small></div>
+          </div>
+          <div class="hero-float hf-2" aria-hidden="true">
+            <span class="hf-ico" data-vx-icon="card"></span>
+            <div><strong>M-Pesa Integrated</strong><small>Instant STK checkout</small></div>
+          </div>
+          <div class="hero-float hf-3" aria-hidden="true">
+            <span class="hf-ico" data-vx-icon="sparkle"></span>
+            <div><strong>100% Custom Code</strong><small>Zero cheap templates</small></div>
+          </div>
           <div class="devices" id="devices" aria-hidden="true"></div>
           <p class="dev-note">Sample dashboard · figures are illustrative</p>
         </div>
       </div>
     </section>
 
+    <!-- MARQUEE -->
+    <div class="studio-marquee" aria-hidden="true">
+      <div class="studio-marquee-track">
+        <span><i></i>Custom Business Websites</span>
+        <span><i></i>Android &amp; iOS Mobile Apps</span>
+        <span><i></i>M-Pesa STK Push Checkout</span>
+        <span><i></i>POS, School &amp; Property Systems</span>
+        <span><i></i>E-Commerce Online Stores</span>
+        <span><i></i>Local SEO &amp; Google Ranking</span>
+        <span><i></i>Custom Business Websites</span>
+        <span><i></i>Android &amp; iOS Mobile Apps</span>
+        <span><i></i>M-Pesa STK Push Checkout</span>
+        <span><i></i>POS, School &amp; Property Systems</span>
+        <span><i></i>E-Commerce Online Stores</span>
+        <span><i></i>Local SEO &amp; Google Ranking</span>
+      </div>
+      <div class="studio-marquee-track rev">
+        <span><i></i>Bespoke UI/UX Design</span>
+        <span><i></i>Sub-Second Mobile Speed</span>
+        <span><i></i>Bank-Grade Security &amp; SSL</span>
+        <span><i></i>Custom Web Portals &amp; APIs</span>
+        <span><i></i>Dedicated Post-Launch Care</span>
+        <span><i></i>Kenyan &amp; Global Delivery</span>
+        <span><i></i>Bespoke UI/UX Design</span>
+        <span><i></i>Sub-Second Mobile Speed</span>
+        <span><i></i>Bank-Grade Security &amp; SSL</span>
+        <span><i></i>Custom Web Portals &amp; APIs</span>
+        <span><i></i>Dedicated Post-Launch Care</span>
+        <span><i></i>Kenyan &amp; Global Delivery</span>
+      </div>
+    </div>
+
     <!-- TRUST STRIP -->
-    <div class="trust" aria-label="Why clients choose VYNEX"><div class="container"><div class="trust-row"><span>Websites, Android &amp; iOS apps</span><span>M-Pesa payments ready</span><span>Fast on mobile data</span><span>Free quote, no obligation</span><span>We call you back</span></div></div></div>
+    <div class="trust" aria-label="Why clients choose VYNEX"><div class="container"><div class="trust-row"><span>Websites, Android &amp; iOS apps</span><span>Seamless M-Pesa checkout</span><span>Fast on mobile data</span><span>Free quote, zero pressure</span><span>Direct developer call-back</span></div></div></div>
 
     <!-- STATS -->
     <section class="stats-band" aria-label="VYNEX at a glance">
       <div class="container">
         <div class="stats-grid" data-stagger>
-          <div class="stat-big"><strong><span data-count="10">10</span>+</strong><span>Years of experience</span></div>
-          <div class="stat-big"><strong><span data-count="31">31</span>+</strong><span>Services under one roof</span></div>
-                    <div class="stat-big"><strong><span data-count="100">100</span>%</strong><span>Responsive on every device</span></div>
-          <div class="stat-big"><strong>M-Pesa</strong><span>Payment integration ready</span></div>
+          <div class="stat-big"><div class="stat-ico" data-vx-icon="sparkle" aria-hidden="true"></div><strong><span data-count="10">10</span>+</strong><span>Years engineering digital products</span></div>
+          <div class="stat-big"><div class="stat-ico" data-vx-icon="layers" aria-hidden="true"></div><strong><span data-count="31">31</span>+</strong><span>End-to-end digital services</span></div>
+          <div class="stat-big"><div class="stat-ico" data-vx-icon="devices" aria-hidden="true"></div><strong><span data-count="100">100</span>%</strong><span>Pixel-fit on every screen size</span></div>
+          <div class="stat-big"><div class="stat-ico" data-vx-icon="card" aria-hidden="true"></div><strong>M-Pesa</strong><span>Instant STK Push ready</span></div>
         </div>
       </div>
     </section>
@@ -86,15 +133,15 @@
       <div class="container split">
         <div data-reveal>
           <span class="eyebrow">about vynex</span>
-          <h2 style="font-size:clamp(2rem,4vw,3rem)">Your technology partner, <span class="gradient-text">not just a supplier</span></h2>
-          <p class="lead" data-company="description">VYNEX Web Solutions builds quality websites, mobile apps and business systems at affordable prices for clients in Kenya and internationally. Your vision, our code, your success.</p>
-          <p>With over 10 years of experience, we are ranked among Kenya's best website, mobile app and software developers. We deliver premium quality at fair, honest prices, we listen first, explain every step in plain language and stay with you after launch, so your investment keeps paying off.</p>
+          <h2 style="font-size:clamp(2rem,4vw,3rem)">Your digital growth partner, <span class="gradient-text">not just a vendor</span></h2>
+          <p class="lead" data-company="description">VYNEX Web Solutions builds high-performing websites, mobile apps, and business software at honest prices for clients in Kenya and worldwide. Your vision, our code, your success.</p>
+          <p>With over 10 years of hands-on engineering, we are trusted by businesses across Kenya for websites, mobile apps, and custom software that actually move the needle. We listen first, speak in plain English, and stay right beside you after launch so your product keeps winning customers.</p>
           <div class="stat-row">
-            <div class="stat"><strong>Websites</strong><span>Design &amp; development</span></div>
-            <div class="stat"><strong>Mobile apps</strong><span>Android &amp; iOS</span></div>
-            <div class="stat"><strong>Systems</strong><span>POS, schools, property</span></div>
+            <div class="stat"><strong>Websites</strong><span>Custom &amp; high-converting</span></div>
+            <div class="stat"><strong>Mobile apps</strong><span>Native Android &amp; iOS</span></div>
+            <div class="stat"><strong>Systems</strong><span>POS, schools &amp; property</span></div>
           </div>
-          <p style="margin-top:28px"><a class="btn btn-ghost" href="about.html">More about us</a></p>
+          <p style="margin-top:28px"><a class="btn btn-ghost" href="about.html">Discover our story</a></p>
         </div>
         <div class="img-frame">
           <img data-image-slot="about" alt="The VYNEX team at work" width="800" height="600">
@@ -108,9 +155,9 @@
       <div class="container">
         <div class="section-head center" data-reveal>
           <div class="sec-gfx" data-gfx="code" aria-hidden="true"></div>
-          <span class="eyebrow">what we do</span>
-          <h2>Services built around your goals</h2>
-          <p>Websites, mobile apps, payments, systems, hosting and support. Tap any service to see exactly what is included.</p>
+          <span class="eyebrow">what we craft</span>
+          <h2>Digital solutions built around <span class="gradient-text">your revenue</span></h2>
+          <p>Websites, mobile apps, M-Pesa payments, business software, cloud hosting, and care. Tap any service to explore what's included.</p>
         </div>
         <div class="grid grid-5" id="servicesGrid" data-limit="12" data-stagger>
           <a class="card svc-link" href="services.html#website-development"><div class="icon" data-vx-icon="code"></div><h3>Website Design &amp; Development</h3><p>Custom-designed, fast websites built around your brand and goals.</p><span class="more">Details</span></a>
@@ -136,7 +183,7 @@
       <div class="container">
         <div class="price-band" data-reveal>
           <div class="pb-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-          <div><h3>Quality work, affordable pricing.</h3><p>Tell us your budget and goals — we will design a solution that fits.</p></div>
+          <div><h3>World-class craft, honest local pricing.</h3><p>Share your goals and budget — we'll architect the smartest solution to fit.</p></div>
           <a class="btn btn-dark" href="get-quote.html">Get a free quote</a>
         </div>
       </div>
@@ -146,9 +193,10 @@
     <section class="section" id="featured">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow">featured work</span>
-          <h2>Projects we're proud of</h2>
-          <p>A selection of recent work built for our clients.</p>
+          <div class="sec-gfx" data-gfx="chart" aria-hidden="true"></div>
+          <span class="eyebrow">selected case studies</span>
+          <h2>Work that earns trust <span class="gradient-text">and real growth</span></h2>
+          <p>Websites, mobile apps, and custom digital systems crafted for ambitious teams.</p>
         </div>
         <div class="grid grid-3" id="featuredGrid">
           <div class="empty-state"><strong>New projects coming soon</strong>We are adding our latest work. Check back shortly.</div>
@@ -161,17 +209,17 @@
     <section class="section section-alt" id="why">
       <div class="container">
         <div class="section-head center" data-reveal>
-          <span class="eyebrow">why choose us</span>
-          <h2>Built properly, <span class="gradient-text">from the first line</span></h2>
-          <p>Here is what working with VYNEX looks like — in plain language.</p>
+          <span class="eyebrow">the vynex standard</span>
+          <h2>Built properly, <span class="gradient-text">from the very first line</span></h2>
+          <p>What partnering with VYNEX feels like — clear, fast, and built to last.</p>
         </div>
         <div class="why-grid" data-stagger>
-          <div class="card"><h3>Custom, never copy-paste</h3><p>We design and code around your brand and your customers. You get something unique, not a recycled template everyone else uses.</p></div>
-          <div class="card"><h3>Fast on any phone</h3><p>Lightweight pages that load quickly even on mobile data, because slow websites lose customers before they ever see your offer.</p></div>
-          <div class="card"><h3>Secure by design</h3><p>Secure sign-in, protected data and safe payments are built in from day one, not added as an afterthought.</p></div>
-          <div class="card"><h3>Made for Kenya</h3><p>M-Pesa checkout, mobile-first layouts and local business know-how, so your product fits how your customers really pay and browse.</p></div>
-          <div class="card"><h3>You see it before we build it</h3><p>Designs are reviewed and approved before development starts, so there are no nasty surprises at the end.</p></div>
-          <div class="card"><h3>Honest communication</h3><p>Clear updates, realistic timelines and one person you can call. We will tell you if something is not a good idea.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="sparkle" aria-hidden="true"></div><h3>Bespoke, never copy-paste</h3><p>Every layout and line of code is tailored to your brand and buyers — never a recycled template everyone else already owns.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="zap" aria-hidden="true"></div><h3>Instant on every phone</h3><p>Featherweight pages built for mobile data, because a slow website turns away paying customers before your headline loads.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="shield" aria-hidden="true"></div><h3>Security from day one</h3><p>Encrypted sign-in, hardened forms, and protected payment flows are engineered right into the core — never bolted on later.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="card" aria-hidden="true"></div><h3>Built for Kenya &amp; beyond</h3><p>Native M-Pesa STK Push, thumb-first mobile ergonomics, and local market fluency — ready to scale anywhere globally.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="eye" aria-hidden="true"></div><h3>Approved before we code</h3><p>You inspect and sign off on crisp visual designs before development begins, so launch day holds zero surprises.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="users" aria-hidden="true"></div><h3>Straight-talking partner</h3><p>Clear milestones, honest advice, and a dedicated VYNEX developer you can actually reach when it matters.</p></div>
         </div>
       </div>
     </section>
@@ -181,15 +229,15 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <div class="sec-gfx" data-gfx="rocket" aria-hidden="true"></div>
-          <span class="eyebrow">our process</span>
-          <h2>From idea to launch in four clear steps</h2>
-          <p>A simple, transparent workflow so you always know what is happening and what comes next.</p>
+          <span class="eyebrow">how we ship</span>
+          <h2>From idea to live launch in four clear steps</h2>
+          <p>A transparent, milestone-driven workflow so you always know what is happening and what ships next.</p>
         </div>
         <div class="cmd-steps" data-stagger>
-          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> discover</span><h3>Discover</h3><p>We listen to your business, goals and customers, then agree the scope, features and budget together.</p></div>
-          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> design</span><h3>Design</h3><p>You review wireframes and the visual design before any code is written, and we refine until you love it.</p></div>
-          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> develop</span><h3>Develop</h3><p>We build, test on real devices and share progress at every stage, so there are no surprises.</p></div>
-          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> launch --support</span><h3>Launch &amp; support</h3><p>We take your product live, train you to use it and stay available for updates and help.</p></div>
+          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> discover</span><h3>Discover</h3><p>We align on your business goals, target audience, scope, and budget — leaving zero guesswork.</p></div>
+          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> design</span><h3>Design</h3><p>You inspect crisp visual prototypes before a single line of production code is written.</p></div>
+          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> develop</span><h3>Develop</h3><p>We engineer, stress-test on real phones, and share live progress previews at every milestone.</p></div>
+          <div class="cmd"><span class="cmd-line">$ <b>vynex</b> launch --support</span><h3>Launch &amp; support</h3><p>We deploy cleanly, train your team, and stay on standby for updates, SEO, and growth.</p></div>
         </div>
       </div>
     </section>
@@ -231,11 +279,11 @@
     <section class="section" id="testimonials">
       <div class="container">
         <div class="section-head center" data-reveal>
-          <span class="eyebrow">testimonials</span>
-          <h2>What clients say</h2>
+          <span class="eyebrow">client voices</span>
+          <h2>Trusted by businesses we've helped grow</h2>
         </div>
         <div class="grid grid-3" id="testimonialsGrid">
-          <div class="empty-state"><strong>Client stories coming soon</strong>Feedback from the businesses we work with will appear here.</div>
+          <div class="empty-state"><strong>Verified client stories &amp; reviews</strong>Client feedback added via our admin dashboard appears right here. In the meantime, explore our live portfolio or book a free discovery call.</div>
         </div>
       </div>
     </section>
@@ -264,8 +312,8 @@
       <div class="container">
         <div class="cta-band" data-reveal>
           <div class="sec-gfx" data-gfx="phone" aria-hidden="true" style="margin-inline:auto"></div>
-          <h2>Ready to build something <span class="gradient-text">remarkable</span>?</h2>
-          <p>Leave your number and tell us your idea. We will call you, talk it through and send a clear plan and quote — free.</p>
+          <h2>Ready to build something <span class="gradient-text">remarkable?</span></h2>
+          <p>Leave your number and tell us your vision. A VYNEX developer will call you personally with a clear roadmap and free quote.</p>
           <a class="btn btn-primary" href="get-quote.html">Get a free quote &amp; call-back</a>
         </div>
       </div>
@@ -313,6 +361,8 @@
   <script src="image-live.js" defer></script>
   <script src="image-devices.js" defer></script>
   <script src="pro.js"></script>
+  <script src="polish.js" defer></script>
+  <script src="studio.js" defer></script>
   <script src="devices.js"></script>
   <script src="assistant.js" defer></script>
 </body>

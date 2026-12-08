@@ -30,9 +30,9 @@ code, kbd { font-family: var(--mono); }
 @keyframes pulse { 50% { opacity: .35; } }
 
 /* ---------- hero extras ---------- */
-.hero-lead { font-size: 1.14rem; color: #b6bdd8; line-height: 1.75; }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; }
-.hero-badges span { font-family: var(--mono); font-size: .78rem; padding: 7px 13px; border-radius: 8px; background: rgba(255,255,255,.05); border: 1px solid var(--line); color: #d5dbf3; }
+.hero-lead { font-size: 1.05rem; color: #c4cbe4; line-height: 1.68; margin-bottom: 20px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.hero-badges span { font-family: var(--mono); font-size: .78rem; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #dce1f7; }
 .hero-badges span b { color: var(--yellow); font-weight: 600; }
 .rank-badge { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; background: var(--grad-warm); color: #1a1200; font-weight: 700; font-size: .88rem; margin-bottom: 18px; }
 .rank-badge[hidden] { display: none; }
@@ -52,7 +52,7 @@ code, kbd { font-family: var(--mono); }
 /* ---------- value / why grid ---------- */
 .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .why-grid .card h3 { display: flex; align-items: center; gap: 10px; }
-.why-grid .card h3::before { content: "{ }"; font-family: var(--mono); font-size: .8rem; color: var(--yellow); }
+.why-grid .card:not(:has(.icon)) h3::before { content: "{ }"; font-family: var(--mono); font-size: .8rem; color: var(--yellow); }
 
 /* ---------- process as git/terminal steps ---------- */
 .cmd-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
@@ -63,9 +63,11 @@ code, kbd { font-family: var(--mono); }
 .cmd p { font-size: .92rem; margin: 0; }
 
 /* ---------- homepage service cards (clickable) ---------- */
-.card.svc-link { display: block; color: inherit; }
-.card .more { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: .78rem; color: var(--yellow); }
-.card .more::after { content: " →"; }
+.card.svc-link { display: flex; flex-direction: column; height: 100%; color: inherit; }
+.card.svc-link p { flex: 1; }
+.card .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-family: var(--mono); font-size: .78rem; color: var(--yellow); align-self: flex-start; }
+.card .more::after { content: "→"; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.card.svc-link:hover .more::after { transform: translateX(4px); }
 
 /* ---------- services page ---------- */
 .svc-nav { position: sticky; top: 76px; z-index: 20; display: flex; gap: 10px; overflow-x: auto; padding: 12px 0; margin: 0 0 36px; scrollbar-width: none; }
@@ -155,9 +157,9 @@ code, kbd { font-family: var(--mono); }
 }
 @media (prefers-reduced-motion: reduce) { .caret, .live-pill i, .gfx .fl, .gfx .fl2, .gfx .dash { animation: none; } }
 
-/* longer, more descriptive headline: keep it to ~3-4 lines */
-.hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.1; }
-@media (max-width: 600px) { .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); } }
+/* headline sized so each of the 3 lines stays crisp without wrapping onto extra lines */
+.hero h1 { font-size: clamp(2.1rem, 3.25vw, 3.1rem); line-height: 1.12; }
+@media (max-width: 600px) { .hero h1 { font-size: clamp(1.85rem, 7.6vw, 2.45rem); } }
 
 /* quote form: shows which service / project the request is for */
 .quote-ref { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: rgba(139,92,246,.1); border: 1px solid rgba(139,92,246,.4); font-size: .9rem; color: #cfd6f6; }

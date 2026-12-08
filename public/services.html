@@ -16,7 +16,7 @@
   <meta property="og:image" content="images/hero-code.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="contact-icons.css">
   <link rel="stylesheet" href="animations.css">
@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="image-devices.css">
   <link rel="stylesheet" href="responsive.css">
   <link rel="stylesheet" href="pro.css">
+  <link rel="stylesheet" href="polish.css">
+  <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="assistant.css">
   <script src="bg-scene.js" data-scene="grid" defer></script>
 </head>
@@ -36,12 +38,12 @@
       <div class="container hero-split" style="position:relative;z-index:2">
         <div>
           <span class="eyebrow">services --list</span>
-          <h1>Everything you need to <span class="gradient-text">launch and grow online</span></h1>
-          <p class="lead">From a first website to a full mobile app or business system, VYNEX covers design, development, payments, hosting and support. Every service below is explained in plain language, so you know exactly what you are getting.</p>
+          <h1>Everything you need to <span class="gradient-text">launch, sell &amp; scale</span></h1>
+          <p class="lead">From your flagship website to a full mobile app or custom business system, VYNEX handles design, engineering, M-Pesa payments, hosting, and long-term care — all explained clearly, with zero hidden surprises.</p>
           <div class="hero-badges"><span><b>31</b> services</span><span>Web · Android · iOS</span><span>M-Pesa ready</span></div>
           <div class="sec-gfx" data-gfx="code" aria-hidden="true"></div>
         </div>
-        <figure class="hero-art"><img src="images/hero-code.jpg" alt="Developer workspace with holographic code screens" width="576" height="608" loading="eager"></figure>
+        <div class="svc-stage" id="servicesStage" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -296,12 +298,12 @@
           <p>No hidden surprises. These come standard so you can focus on running your business.</p>
         </div>
         <div class="why-grid" data-stagger>
-          <div class="card"><h3>Mobile-first design</h3><p>Every page is built to look and work well on phones first, then tablets and computers.</p></div>
-          <div class="card"><h3>SEO-ready structure</h3><p>Clean code and fast pages that help Google understand and rank your site.</p></div>
-          <div class="card"><h3>Security built in</h3><p>Secure sign-in and protected data from day one, with careful handling of your information.</p></div>
-          <div class="card"><h3>Domain &amp; hosting help</h3><p>We register your domain, set up hosting and take your project live.</p></div>
-          <div class="card"><h3>Easy content updates</h3><p>An admin panel so you can change text, images and contact details without touching code.</p></div>
-          <div class="card"><h3>Support after launch</h3><p>Technical support and maintenance so your product stays healthy and current.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="devices" aria-hidden="true"></div><h3>Mobile-first design</h3><p>Every page is built to look and work well on phones first, then tablets and computers.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="search" aria-hidden="true"></div><h3>SEO-ready structure</h3><p>Clean code and fast pages that help Google understand and rank your site.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="shield" aria-hidden="true"></div><h3>Security built in</h3><p>Secure sign-in and protected data from day one, with careful handling of your information.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="server" aria-hidden="true"></div><h3>Domain &amp; hosting help</h3><p>We register your domain, set up hosting and take your project live.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="layers" aria-hidden="true"></div><h3>Easy content updates</h3><p>An admin panel so you can change text, images and contact details without touching code.</p></div>
+          <div class="card"><div class="icon" data-vx-icon="wrench" aria-hidden="true"></div><h3>Support after launch</h3><p>Technical support and maintenance so your product stays healthy and current.</p></div>
         </div>
       </div>
     </section>
@@ -329,6 +331,8 @@
   <script src="image-live.js" defer></script>
   <script src="image-devices.js" defer></script>
   <script src="pro.js"></script>
+  <script src="polish.js" defer></script>
+  <script src="studio.js" defer></script>
   <script src="assistant.js" defer></script>
 </body>
 </html>

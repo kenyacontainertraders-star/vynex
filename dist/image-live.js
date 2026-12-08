@@ -106,7 +106,7 @@
     var el = document.createElement("div"); el.className = "lv-screen"; el.style.cssText = "width:" + w + "px;height:" + h + "px;transform:" + quad(w, h, q) + (radius ? ";border-radius:" + radius : "");
     el.innerHTML = html; clip.appendChild(el); st.appendChild(clip);
   }
-  var SCENES = { "hero-code.jpg": HERO };
+  var SCENES = {};   /* the old overlay was aligned to the previous hero photo; re-add { "hero-code.jpg": HERO } only if you restore that photo */
 
   function attach(img) {
     var name = (img.currentSrc || img.src || "").split("?")[0].split("/").pop();

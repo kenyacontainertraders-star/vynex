@@ -1,5 +1,5 @@
 /* VYNEX/public/animations.js — GSAP animations (hero, reveals, stagger, parallax, counters, hover).
-   Everything here is deliberately SLOW and soft: long durations, gentle easing, wide staggers.
+   Snappy but smooth: short durations, expo/power3 easing, tight staggers (retuned in the refresh).
    To change the overall speed, edit SLOW below (1 = as written, 1.5 = even slower, 0.7 = faster).
    Skipped entirely when GSAP fails to load or the visitor prefers reduced motion. */
 (function () {
@@ -17,12 +17,13 @@
     const lines = document.querySelectorAll(".hero h1 .line > span");
     if (!lines.length) return;
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.from(".hero .eyebrow", { y: 16, opacity: 0, duration: d(1.2) })
-      .from(lines, { yPercent: 105, duration: d(1.7), stagger: d(.28), ease: "power3.out" }, "-=.7")
-      .from(".hero-lead", { y: 22, opacity: 0, duration: d(1.4) }, "-=1.0")
-      .from(".hero-actions .btn", { y: 18, opacity: 0, duration: d(1.1), stagger: d(.2) }, "-=.9")
-      .from(".hero-meta span", { y: 12, opacity: 0, duration: d(1), stagger: d(.16) }, "-=.7")
-      .from(".devices", { y: 40, opacity: 0, scale: .97, duration: d(2), ease: "power2.out" }, "-=2.4");
+    tl.from(".hero .eyebrow", { y: 14, opacity: 0, duration: d(.7) })
+      .from(lines, { yPercent: 110, rotate: 2.5, transformOrigin: "0 100%", duration: d(1), stagger: d(.13), ease: "expo.out" }, "-=.4")
+      .from(".hero-lead", { y: 20, opacity: 0, duration: d(.8) }, "-=.6")
+      .from(".hero-badges span", { y: 12, opacity: 0, scale: .94, duration: d(.6), stagger: d(.07) }, "-=.5")
+      .from(".hero-actions .btn", { y: 18, opacity: 0, scale: .94, duration: d(.7), stagger: d(.1), ease: "back.out(1.6)" }, "-=.5")
+      .from(".hero-meta span", { y: 10, opacity: 0, duration: d(.6), stagger: d(.08) }, "-=.4")
+      .from(".devices", { y: 60, opacity: 0, scale: .94, rotationY: -8, transformPerspective: 1100, duration: d(1.4), ease: "expo.out" }, "-=1.8");
 
     // Soft pointer parallax on the glow orbs + code card
     const hv = document.querySelector(".hero");
@@ -40,7 +41,7 @@
 
     gsap.utils.toArray("[data-reveal]").forEach((el) => {
       if (el.dataset.done) return; el.dataset.done = 1;
-      gsap.fromTo(el, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: d(1.6), ease: "power2.out",
+      gsap.fromTo(el, { y: 36, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: d(.9), ease: "power3.out", clearProps: "filter",
         scrollTrigger: { id: "vx", trigger: el, start: "top bottom+=250", once: true } });
     });
 
@@ -48,14 +49,14 @@
       // Grids filled from the database get new children after the first pass: animate those too (otherwise they stay hidden = blank).
       if (wrap.dataset.done && wrap._kid === wrap.firstElementChild) return;
       wrap.dataset.done = 1; wrap._kid = wrap.firstElementChild;
-      gsap.fromTo(wrap.children, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: d(1.4), stagger: d(.14), ease: "power2.out",
+      gsap.fromTo(wrap.children, { y: 36, opacity: 0, scale: .97, filter: "blur(6px)" }, { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: d(.8), stagger: { each: d(.07), grid: "auto", from: "start" }, ease: "power3.out", clearProps: "filter,scale",
         scrollTrigger: { id: "vx", trigger: wrap, start: "top bottom+=250", once: true } });
     });
 
     // Image reveal (soft clip-path wipe)
     gsap.utils.toArray("[data-img-reveal]").forEach((el) => {
       if (el.dataset.done) return; el.dataset.done = 1;
-      gsap.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d(2.2), ease: "power3.inOut",
+      gsap.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: d(1.2), ease: "power3.inOut",
         scrollTrigger: { id: "vx", trigger: el, start: "top bottom+=250", once: true } });
     });
 
@@ -63,7 +64,7 @@
     gsap.utils.toArray("[data-parallax]").forEach((el) => {
       if (el.dataset.px) return; el.dataset.px = 1;
       const amt = parseFloat(el.dataset.parallax) || 40;
-      gsap.to(el, { y: -amt, ease: "none", scrollTrigger: { id: "vx", trigger: el, start: "top bottom", end: "bottom top", scrub: 1.8 } });
+      gsap.to(el, { y: -amt, ease: "none", scrollTrigger: { id: "vx", trigger: el, start: "top bottom", end: "bottom top", scrub: 1 } });
     });
 
     // Count-up numbers (data-count="10")
@@ -73,7 +74,7 @@
       // the final number is already in the HTML; it only counts up once it scrolls into view
       ScrollTrigger.create({ id: "vx", trigger: el, start: "top 92%", once: true, onEnter: () => {
         el.textContent = "0";
-        gsap.to(o, { v: end, duration: d(3), ease: "power2.out", onUpdate: () => (el.textContent = Math.round(o.v)), onComplete: () => (el.textContent = end) });
+        gsap.to(o, { v: end, duration: d(1.8), ease: "power2.out", onUpdate: () => (el.textContent = Math.round(o.v)), onComplete: () => (el.textContent = end) });
       } });
     });
   }

@@ -42,7 +42,7 @@ Stop the server with **Ctrl + C**.
 2. Open `backend/database.sql` in VS Code, copy **everything**, paste it into the SQL Editor and click **Run**.
 3. You should see "Success". This creates all tables, security rules (Row Level Security), helper functions and the `website-images` storage bucket.
 
-(`backend/migrations/` contains the same SQL split into small numbered steps if you prefer running them one by one in order 001 → 009, with `database-functions.sql` after 001 and `storage-policies.sql` last.)
+(`backend/migrations/` contains the same SQL split into small numbered steps if you prefer running them one by one in order 001 → 015, with `database-functions.sql` after 001 and `storage-policies.sql` last.)
 
 ## 6. Create the administrator
 
@@ -66,7 +66,7 @@ Only users listed in `admin_profiles` can use the admin panel. Anyone else is re
 
 ```
 SUPABASE_URL=https://YOUR-PROJECT.supabase.co
-SUPABASE_ANON_KEY=your-anon-public-key
+SUPABASE_PUBLISHABLE_KEY=your-publishable-key   # (SUPABASE_ANON_KEY also works)
 ```
 
 3. Run `npm run dev` again. The terminal should say **Supabase CONNECTED**.

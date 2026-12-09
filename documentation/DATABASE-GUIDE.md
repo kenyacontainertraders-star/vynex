@@ -15,6 +15,7 @@ Run `backend/database.sql` once in the Supabase SQL Editor. It contains everythi
 | `contact_inquiries` | Contact form messages (status pending/answered/completed) | **insert only** |
 | `quote_requests` | Quote form requests | **insert only** |
 | `media_files` | Register of uploaded images | none |
+| `documents`, `document_settings` | Price outlines and invoices (migrations 014 and 015) | none (admins only) |
 
 ## Security (Row Level Security)
 - RLS is enabled on every table (`backend/security.sql`).

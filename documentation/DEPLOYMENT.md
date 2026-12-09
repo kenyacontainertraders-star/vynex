@@ -22,7 +22,7 @@ git push -u origin main
 | Name | Value | Secret? |
 |---|---|---|
 | `SUPABASE_URL` | Your Supabase Project URL | Public |
-| `SUPABASE_ANON_KEY` | The **anon public** key | Public (protected by Row Level Security) |
+| `SUPABASE_PUBLISHABLE_KEY` (or `SUPABASE_ANON_KEY`) | The **anon public** key | Public (protected by Row Level Security) |
 
 Never add the `service_role` key. The build script refuses to run if it detects one.
 
@@ -33,7 +33,7 @@ Never add the `service_role` key. The build script refuses to run if it detects 
 3. Settings (if not using the blueprint):
    - **Build Command:** `node scripts/build.js`
    - **Publish Directory:** `dist`
-4. **Environment** → add `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+4. **Environment** → add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (or `SUPABASE_ANON_KEY`).
 5. **Create Static Site**. Your test URL looks like `https://vynex.onrender.com`; the admin is at `/admin/`.
 6. Every `git push` redeploys automatically.
 
@@ -41,7 +41,7 @@ Never add the `service_role` key. The build script refuses to run if it detects 
 
 1. https://netlify.com → **Add new site → Import an existing project** → GitHub → choose the repo.
 2. Netlify reads `netlify.toml` automatically (build `node scripts/build.js`, publish `dist`). Check the fields match.
-3. **Site configuration → Environment variables** → add `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+3. **Site configuration → Environment variables** → add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (or `SUPABASE_ANON_KEY`).
 4. **Deploy site.** Redeploy after changing variables (Deploys → Trigger deploy).
 5. **Custom domain:** Domain management → Add domain → follow the DNS steps. HTTPS is automatic.
 

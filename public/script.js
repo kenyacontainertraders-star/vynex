@@ -46,6 +46,24 @@
     });
     // Location is plain text; shown only when the admin has filled it in.
     document.querySelectorAll("[data-company='location']").forEach((el) => { el.hidden = !data.location; });
+    // Legal pages: contact list built only from what the admin saved (email, phone, WhatsApp, location).
+    const lcMap = { email: "email", call: "phone", whatsapp: "whatsapp" };
+    document.querySelectorAll("[data-company-link]").forEach((a) => {
+      const key = a.dataset.companyLink, raw = String(data[lcMap[key]] || "").trim();
+      const href = window.VX_CONTACT && VX_CONTACT.link ? VX_CONTACT.link(key, raw) : null;
+      const li = a.closest("[data-lc]");
+      if (href && /^(https?:|tel:|mailto:)/i.test(href)) {
+        a.href = href; a.textContent = raw.replace(/^(mailto:|tel:)/i, "");
+        if (key === "whatsapp") { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        if (li) li.hidden = false;
+      } else if (li) li.hidden = true;
+    });
+    document.querySelectorAll("[data-legal-contact]").forEach((ul) => {
+      const loc = ul.querySelector("[data-lc='location']");
+      if (loc) loc.hidden = !data.location;
+      const fb = ul.parentNode.querySelector("[data-legal-contact-fallback]");
+      if (fb) fb.hidden = !!ul.querySelector("[data-lc]:not([hidden])");
+    });
   }
 
   // ---- Services (homepage grid + footer links) ----

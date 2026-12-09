@@ -30,7 +30,7 @@
   // ---- layout ----
   const NAV = [
     ["dashboard.html", "dashboard", "Dashboard"], ["projects.html", "folder", "Portfolio"], ["services.html", "wrench", "Services"],
-    ["managed-websites.html", "server", "Managed Websites"], ["testimonials.html", "message", "Testimonials"], ["inquiries.html", "mail", "Inquiries"], ["quote-requests.html", "receipt", "Quote Requests"],
+    ["managed-websites.html", "server", "Managed Websites"], ["testimonials.html", "message", "Testimonials"], ["inquiries.html", "mail", "Inquiries"], ["quote-requests.html", "receipt", "Quote Requests"], ["documents.html", "card", "Outlines & Invoices"],
     ["media-management.html", "image", "Media"], ["company-information.html", "building", "Company Info"], ["settings.html", "settings", "Settings"]
   ];
   const mark = `<img class="brand-logo" src="images/logo.png" alt="" width="61" height="38">`;

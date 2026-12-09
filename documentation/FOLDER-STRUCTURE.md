@@ -18,15 +18,18 @@ VYNEX/
 │   ├── login.html dashboard.html projects.html add-project.html edit-project.html
 │   ├── services.html testimonials.html inquiries.html quote-requests.html
 │   ├── company-information.html settings.html media-management.html index.html
+│   ├── managed-websites.html documents.html   (outlines & invoices)
 │   ├── admin.css admin-responsive.css
 │   ├── admin.js (shared helpers) auth.js (login + guard)
-│   ├── dashboard.js projects.js services.js testimonials.js inquiries.js settings.js media.js
+│   ├── dashboard.js projects.js services.js testimonials.js inquiries.js settings.js media.js managed-websites.js
+│   ├── documents.js documents.css doc-pdf.js   (price outlines & invoices, PDF builder)
+│   ├── vendor/             pdf-lib (bundled, runs in the browser)
 │   └── images/             admin graphics
 ├── backend/                 ← Supabase: database, security, storage
 │   ├── supabase.js         browser client used by the admin
 │   ├── database.sql        EVERYTHING in one file (run this)
 │   ├── security.sql storage-policies.sql database-functions.sql
-│   ├── migrations/         the same SQL in numbered steps 001–009
+│   ├── migrations/         the same SQL in numbered steps 001–015 (014 = documents, 015 = invoice payment amount)
 │   └── functions/          optional Edge Functions (contact-submit, quote-submit)
 ├── scripts/
 │   ├── generate-image-manifest.js
